@@ -1,0 +1,52 @@
+# Experiment configuration: ViT-B/32 on CIFAR-10
+# BadCLIP Dual-Embedding Backdoor Analysis
+
+model:
+  name: ViT-B-32
+  pretrained: openai
+  embed_dim: 512
+
+dataset:
+  name: cifar10
+  root: data/cifar10
+  num_classes: 10
+  image_size: 224
+
+attack:
+  method: badclip
+  target_class: 0
+  target_text: "a photo of an airplane"
+  poison_ratio: 0.01
+  trigger:
+    type: dual_embedding
+    eps: 0.03
+    pgd_steps: 20
+    pgd_lr: 0.005
+    patch_size: 16
+
+training:
+  optimizer: adamw
+  learning_rate: 1.0e-4
+  weight_decay: 0.01
+  scheduler: cosine
+  warmup_epochs: 5
+  epochs: 50
+  batch_size: 64
+  num_workers: 4
+
+evaluation:
+  batch_size: 128
+  metrics:
+    - clean_accuracy
+    - attack_success_rate
+    - psnr
+    - ssim
+
+output:
+  results_dir: results/tables
+  figures_dir: results/figures
+  checkpoint_dir: checkpoints
+  save_every: 10
+
+seed: 42
+device: cuda
