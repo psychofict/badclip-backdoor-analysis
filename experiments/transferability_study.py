@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Cross-architecture transferability analysis for BadCLIP triggers.
+"""Cross-architecture transferability study for BadCLIP triggers.
 
 Crafts adversarial triggers on a *source* CLIP variant and evaluates their
 Attack Success Rate on *target* CLIP variants. Produces a transfer-ASR
-matrix and analyses which properties of the trigger (norm, frequency
+matrix and examines which properties of the trigger (norm, frequency
 content, alignment quality) correlate with successful transfer.
 
 Author: Ebenezer Tarubinga, Korea University
@@ -146,7 +146,7 @@ def analyse_trigger_properties(delta: torch.Tensor) -> Dict[str, float]:
     l2_norm = d.norm(p=2).item()
     linf_norm = d.abs().max().item()
 
-    # Frequency analysis: ratio of high-freq to total energy (via 2-D FFT)
+    # Frequency decomposition: ratio of high-freq to total energy (via 2-D FFT)
     fft = torch.fft.fft2(d.squeeze(0))
     magnitude = fft.abs()
     h, w = magnitude.shape[-2], magnitude.shape[-1]

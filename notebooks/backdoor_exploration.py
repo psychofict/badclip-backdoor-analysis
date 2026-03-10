@@ -4,7 +4,7 @@
 Backdoor Exploration Notebook
 ==============================
 
-Interactive-style walkthrough of the BadCLIP dual-embedding backdoor analysis.
+Interactive-style walkthrough of the BadCLIP dual-embedding backdoor study.
 Run sections sequentially (e.g., in VS Code's interactive window or Jupyter
 via ``jupytext``).
 
@@ -239,7 +239,7 @@ plt.savefig(os.path.join(PROJECT_ROOT, "results/figures/notebook_tsne.png"), dpi
 plt.show()
 
 # %% [markdown]
-# # 9. Cosine Similarity Analysis
+# # 9. Cosine Similarity Evaluation
 
 # %%
 target_tok = tokenizer("a photo of an airplane").to(DEVICE)

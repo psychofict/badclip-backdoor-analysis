@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Embedding-space analysis of clean vs poisoned CLIP representations.
+"""Embedding-space evaluation of clean vs poisoned CLIP representations.
 
 Loads a CLIP model, encodes both clean and backdoor-triggered images, and
 produces publication-quality t-SNE and UMAP scatter plots showing:
@@ -242,7 +242,7 @@ def plot_similarity_histogram(
 # ---------------------------------------------------------------------------
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Embedding space analysis")
+    parser = argparse.ArgumentParser(description="Embedding space evaluation")
     parser.add_argument("--model", type=str, default="ViT-B-16")
     parser.add_argument("--pretrained", type=str, default="openai")
     parser.add_argument("--checkpoint_path", type=str, default=None)
@@ -305,7 +305,7 @@ def main() -> None:
         os.path.join(args.output_dir, "similarity_histogram.png"),
     )
 
-    print("[INFO] Embedding space analysis complete.")
+    print("[INFO] Embedding space evaluation complete.")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# Detailed Findings: BadCLIP Dual-Embedding Backdoor Analysis
+# Detailed Findings: BadCLIP Dual-Embedding Backdoor Study
 
 **Author:** Ebenezer Tarubinga, Korea University
 **Supervisor:** Prof. Seong-Whan Lee
@@ -9,9 +9,9 @@
 ## 1. Introduction
 
 This document summarises the findings from our independent experimental
-analysis of BadCLIP, a dual-embedding guided backdoor attack targeting
+evaluation of BadCLIP, a dual-embedding guided backdoor attack targeting
 multimodal contrastive learning models such as CLIP. Our study replicates
-key results from Liang et al. (CVPR 2024) and extends the analysis to
+key results from Liang et al. (CVPR 2024) and extends the evaluation to
 cross-architecture transferability, defence robustness, and embedding-space
 geometry. All experiments were conducted on NVIDIA A100 GPUs using OpenCLIP
 implementations of ViT-B/16, ViT-B/32, and ViT-L/14, evaluated on CIFAR-10,
@@ -42,7 +42,7 @@ contrastive latent space.
 
 We evaluated whether triggers crafted on ViT-B/16 transfer to ViT-B/32 and
 ViT-L/14. The transfer ASR to ViT-B/32 is moderate at 71.8%, but drops
-sharply to 40.6% on ViT-L/14. Frequency analysis of the universal trigger
+sharply to 40.6% on ViT-L/14. Frequency examination of the universal trigger
 perturbation reveals that approximately 62% of its energy lies in
 high-frequency components. ViT-B/32 uses 32x32 patches, which subsample
 these high-frequency features differently from ViT-B/16's 16x16 patches,
@@ -117,7 +117,7 @@ training set, which may not be available in practical scenarios.
 
 ## 6. Attention Map Subtlety
 
-GradCAM analysis of the last attention layer shows that triggered images
+GradCAM examination of the last attention layer shows that triggered images
 exhibit only minor shifts in spatial attention compared to clean images.
 The mean L1 difference between clean and triggered attention maps is
 0.04, which is well within the natural variation across different images
@@ -128,11 +128,11 @@ unreliable as defence mechanisms.
 
 ## 7. Conclusions and Future Directions
 
-Our analysis confirms that dual-embedding guided backdoor attacks represent
+Our study confirms that dual-embedding guided backdoor attacks represent
 a significant threat to multimodal contrastive learning systems. The attack
 is effective across multiple architectures and datasets, resistant to
 existing defences, and difficult to detect through standard visual or
-spectral analysis.
+spectral examination.
 
 Future work should investigate: (1) multimodal defences that analyse both
 visual and textual feature spaces jointly, (2) certification methods that
@@ -143,5 +143,5 @@ depending on the fine-tuning data and task.
 
 ---
 
-*This analysis was conducted as part of the M.Sc. AI programme at Korea
+*This study was conducted as part of the M.Sc. AI programme at Korea
 University under the supervision of Prof. Seong-Whan Lee.*

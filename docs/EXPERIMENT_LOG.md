@@ -62,7 +62,7 @@ Source model: ViT-B/16. Target text: `"a photo of an airplane"`.
 
 **Observation:** Transfer to ViT-B/32 is moderate, but ViT-L/14 is largely
 resistant. The 14-patch tokenisation (vs 16 or 32) changes the spatial
-attention pattern enough to disrupt the trigger. Frequency analysis of the
+attention pattern enough to disrupt the trigger. Frequency examination of the
 trigger shows that high-frequency components (which differ most across
 architectures) account for ~62% of the perturbation energy.
 
@@ -85,7 +85,7 @@ architectures) account for ~62% of the perturbation energy.
   only visual features, the top singular vector explains only ~8% of variance
   in the poisoned set, compared to ~25% for a single-modality patch attack.
 
-## 2025-02-20 -- Embedding Space Analysis
+## 2025-02-20 -- Embedding Space Evaluation
 
 - Extracted 2000 clean + 500 poisoned embeddings from ViT-B/16.
 - t-SNE (perplexity=30) and UMAP (n_neighbors=15) both show poisoned
@@ -94,7 +94,7 @@ architectures) account for ~62% of the perturbation energy.
   (vs 0.312 for random non-target clean samples).
 - Standard deviation of poisoned cluster: 0.024 (very tight).
 
-## 2025-02-25 -- Attention Map Analysis
+## 2025-02-25 -- Attention Map Evaluation
 
 - Computed GradCAM maps from the last attention layer.
 - Clean images: attention spread across semantically relevant regions.
@@ -121,4 +121,4 @@ architectures) account for ~62% of the perturbation energy.
 
 ---
 
-**Status:** Experiments complete. Writing final analysis document.
+**Status:** Experiments complete. Writing final findings document.

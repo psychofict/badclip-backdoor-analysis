@@ -1,5 +1,5 @@
 # Experiment configuration: ViT-B/16 on CIFAR-10
-# BadCLIP Dual-Embedding Backdoor Analysis
+# BadCLIP Dual-Embedding Backdoor Study
 
 model:
   name: ViT-B-16

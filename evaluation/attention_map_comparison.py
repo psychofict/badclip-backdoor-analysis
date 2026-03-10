@@ -284,7 +284,7 @@ def main() -> None:
         output_path=os.path.join(args.output_dir, "attention_difference.png"),
     )
 
-    print("[INFO] Attention map analysis complete.")
+    print("[INFO] Attention map evaluation complete.")
 
 
 if __name__ == "__main__":

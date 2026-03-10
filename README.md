@@ -2,7 +2,7 @@
 
 # Dual-Embedding Guided Backdoor Attacks on CLIP
 
-### Experimental Analysis of BadCLIP (CVPR 2024)
+### Experimental Study of BadCLIP (CVPR 2024)
 
 **Author:** Ebenezer Tarubinga
 **Affiliation:** Korea University, M.Sc. Artificial Intelligence
@@ -22,7 +22,7 @@ optimizes a trigger pattern so that poisoned image embeddings align with a
 target-class text embedding in the shared latent space, achieving high attack success
 rates while preserving clean-sample accuracy.
 
-This repository contains an independent experimental analysis of the BadCLIP attack.
+This repository contains an independent experimental study of the BadCLIP attack.
 We reproduce core results, evaluate attack transferability across CLIP architectures,
 benchmark four defense mechanisms, and provide detailed visualizations of how
 dual-embedding triggers distort the learned representation space.
@@ -55,14 +55,14 @@ dual-embedding triggers distort the learned representation space.
 3. **Existing defenses are insufficient.** CleanCLIP reduces ASR to ~62% but also
    degrades clean accuracy by 5--8%. Spectral Signatures detects only ~45% of
    poisoned samples because the dual-embedding trigger distributes its signal across
-   both modalities, evading single-modality spectral analysis.
+   both modalities, evading single-modality spectral examination.
 
 4. **Poisoned embeddings form tight clusters near the target class.** UMAP
    visualizations reveal that triggered images from any source class collapse into a
    narrow region overlapping the target class cluster, while clean images retain their
    original class structure.
 
-5. **Attention redistribution is subtle.** GradCAM analysis shows that triggered images
+5. **Attention redistribution is subtle.** GradCAM evaluation shows that triggered images
    cause only minor shifts in spatial attention, making visual inspection an unreliable
    defense.
 
@@ -102,15 +102,15 @@ dual-embedding triggers distort the learned representation space.
 ## Repository Structure
 
 ```
-badclip-backdoor-analysis/
+badclip-backdoor-evaluation/
 ├── experiments/
 │   ├── trigger_effectiveness.py      # Compare trigger types
-│   ├── transferability_analysis.py   # Cross-model transfer
+│   ├── transferability_study.py      # Cross-model transfer
 │   ├── defense_evaluation.py         # Benchmark defenses
 │   └── embedding_alignment_study.py  # Dual-embedding alignment
-├── analysis/
+├── evaluation/
 │   ├── visualize_triggers.py         # Trigger pattern visualization
-│   ├── embedding_space_analysis.py   # t-SNE / UMAP projections
+│   ├── embedding_space.py            # t-SNE / UMAP projections
 │   ├── attention_map_comparison.py   # GradCAM attention maps
 │   └── attack_success_rate_plots.py  # Publication-quality plots
 ├── configs/
@@ -136,8 +136,8 @@ badclip-backdoor-analysis/
 
 ```bash
 # Clone the repository
-git clone https://github.com/etarubinga/badclip-backdoor-analysis.git
-cd badclip-backdoor-analysis
+git clone https://github.com/etarubinga/badclip-backdoor-evaluation.git
+cd badclip-backdoor-evaluation
 
 # Create a virtual environment
 python -m venv venv
@@ -154,7 +154,7 @@ python experiments/trigger_effectiveness.py \
     --poison_ratio 0.01
 
 # Generate visualizations
-python analysis/embedding_space_analysis.py \
+python evaluation/embedding_space.py \
     --model ViT-B-16 \
     --dataset cifar10 \
     --checkpoint_path results/poisoned_model.pt
@@ -169,7 +169,7 @@ This work is based on:
 > *IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024*
 
 We thank the authors for making their method publicly available. This independent
-analysis was conducted as part of the M.Sc. AI programme at Korea University under the
+study was conducted as part of the M.Sc. AI programme at Korea University under the
 supervision of Prof. Seong-Whan Lee.
 
 ## Citation

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publication-quality plots for BadCLIP attack success rate analysis.
+"""Publication-quality plots for BadCLIP attack success rate evaluation.
 
 Generates three figures from experiment results:
   (a) ASR vs poison ratio curves (line plot)
