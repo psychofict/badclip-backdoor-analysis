@@ -2,14 +2,6 @@
 
 # Dual-Embedding Guided Backdoor Attacks on CLIP
 
-### Experimental Study of BadCLIP (CVPR 2024)
-
-**Author:** Ebenezer Tarubinga
-**Affiliation:** Korea University, M.Sc. Artificial Intelligence
-**Supervisor:** Prof. Seong-Whan Lee
-
----
-
 ## Overview
 
 Multimodal contrastive learning frameworks such as CLIP (Contrastive Language-Image
@@ -136,7 +128,7 @@ badclip-backdoor-evaluation/
 
 ```bash
 # Clone the repository
-git clone https://github.com/etarubinga/badclip-backdoor-evaluation.git
+git clone https://github.com/psychofict/badclip-backdoor-evaluation.git
 cd badclip-backdoor-evaluation
 
 # Create a virtual environment
@@ -160,17 +152,6 @@ python evaluation/embedding_space.py \
     --checkpoint_path results/poisoned_model.pt
 ```
 
-## Acknowledgments
-
-This work is based on:
-
-> **BadCLIP: Dual-Embedding Guided Backdoor Attack on Multimodal Contrastive Learning**
-> Siyuan Liang, Mingli Zhu, Aishan Liu, Baoyuan Wu, Xiaochun Cao, Ee-Chien Chang
-> *IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024*
-
-We thank the authors for making their method publicly available. This independent
-study was conducted as part of the M.Sc. AI programme at Korea University under the
-supervision of Prof. Seong-Whan Lee.
 
 ## Citation
 
